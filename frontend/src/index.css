@@ -1,0 +1,379 @@
+/* =====================================================
+   RESET & GLOBAL
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* =====================================================
+   LAYOUT WRAPPER
+===================================================== */
+.landing-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background: #f5f5f5;
+}
+
+.landing-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/banner_home.jpg') center/cover fixed;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+.header-content,
+.landing,
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 40px;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.phone a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.phone a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   LANDING SECTION
+===================================================== */
+.landing {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 50px 40px;
+  text-align: center;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.card h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.card h2 {
+  margin-bottom: 30px;
+  font-size: 48px;
+  color: #667eea;
+  position: relative;
+  display: inline-block;
+}
+
+.card button {
+  padding: 14px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.footer {
+  background: white;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  margin-top: auto;
+}
+
+.footer-content {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+.footer-links a {
+  color: #667eea;
+  margin-left: 25px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   CHECKOUT SECTION
+===================================================== */
+.checkout {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.checkout h2 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.checkout .steps {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 18px;
+  color: #667eea;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.checkout .steps::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+/* =====================================================
+   FORM
+===================================================== */
+.form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form h3 {
+  font-size: 32px;
+  color: #667eea;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 15px 20px;
+  margin-top: 20px;
+  border: 2px solid #e0e0e0;
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.2s;
+  background: white;
+}
+
+.form input::placeholder {
+  color: #999;
+}
+
+.form input:focus,
+.form select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.form select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 15px;
+}
+
+.form > div:last-child {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Buttons */
+.form button {
+  flex: 1;
+  margin-top: 20px;
+  padding: 15px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.form button:first-of-type {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.form button:first-of-type:hover {
+  background: #e0e0e0;
+}
+
+.form button:last-of-type,
+.form button:only-child {
+  background: #667eea;
+  color: white;
+}
+
+.form button:last-of-type:hover,
+.form button:only-child:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .header-content,
+  .landing,
+  .footer-content {
+    padding: 0 20px;
+  }
+
+  .landing {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+
+  .card {
+    padding: 40px 30px;
+  }
+
+  .card h1 { font-size: 24px; }
+  .card h2 { font-size: 40px; }
+
+  .footer-content {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .footer-links a {
+    margin: 0 10px;
+  }
+}
+
+/* Small Devices */
+@media (max-width: 600px) {
+  .checkout { margin: 20px auto; }
+  .checkout h2 { font-size: 28px; }
+
+  .form {
+    margin: 0;
+    padding: 30px 20px;
+  }
+
+  .form input,
+  .form select {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+
+  .form button {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+
+  .form h3 { font-size: 28px; }
+}
+
+/* Extra Small */
+@media (max-width: 480px) {
+  .header-content {
+    height: auto;
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card button,
+  .form button {
+    width: 100%;
+  }
+
+  .checkout h2 { font-size: 24px; }
+  .checkout .steps { font-size: 16px; }
+
+  .form > div:last-child {
+    flex-direction: column;
+  }
+
+  .footer-links a {
+    margin: 0 8px;
+  }
+}
